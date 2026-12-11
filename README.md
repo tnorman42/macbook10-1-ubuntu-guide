@@ -1,6 +1,6 @@
 # Ubuntu on MacBook10,1 (2017 12-inch MacBook) — AI-Agent-First Guide
 
-> `tnorman42` (Tim Norman) is a 50-something-year-old curmudgeon of a software engineer (founder, ex-Google, blah blah blah) who is enjoying pushing his AI agents to their limits. This repo is co-developed with Google Antigravity (Gemini) and reviewed by Tim.
+> Maintained by Tim Norman ([`@tnorman42`](https://github.com/tnorman42)). Co-developed with Google Antigravity (Gemini 4 Neon) and reviewed by Tim.
 
 An **instructions-only** guide to turning a 2017 12-inch Apple MacBook (`MacBook10,1`, fanless Intel Core m3/i5/i7) into a fast, quiet, long-battery-life Ubuntu Linux machine where **Wi-Fi, 4-channel speakers, live headphone switching, mic, GPU/VA-API video decode, S3 deep sleep (~0.85%/hr), encrypted SafeSleep (`suspend-then-hibernate`), 80% SMC battery health limit, on-demand FaceTime HD webcam, and butterfly keyboard debounce** all work cleanly.
 

@@ -1,7 +1,5 @@
 # Human-by-Hand Addendum (`MacBook10,1` on Ubuntu 26.04 LTS)
 
-> `tnorman42` (Tim Norman) is a 50-something-year-old curmudgeon of a software engineer (founder, ex-Google, blah blah blah) who is enjoying pushing his AI agents to their limits. This repo is co-developed with Google Antigravity (Gemini) and reviewed by Tim.
-
 Prefer to configure everything yourself without an AI agent? Complete Steps 1–3 of **[BOOTSTRAP.md](BOOTSTRAP.md)** first (Ubuntu installed + `brcmfmac-iommu-fix` installed so Wi-Fi works), then follow the sections below in order.
 
 *Directly tested only on **Apple `MacBook10,1` (2017 12-inch MacBook)** running Ubuntu 26.04.1 LTS (Linux `7.0.0`, GNOME 50 Wayland). Many sections also apply to other pre-T2 Intel MacBooks, but verify your model's PCI/DMI IDs before applying.*

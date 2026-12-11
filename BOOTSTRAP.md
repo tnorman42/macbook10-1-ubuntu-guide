@@ -1,7 +1,5 @@
 # Minimal Human Bootstrap (`MacBook10,1`)
 
-> `tnorman42` (Tim Norman) is a 50-something-year-old curmudgeon of a software engineer (founder, ex-Google, blah blah blah) who is enjoying pushing his AI agents to their limits. This repo is co-developed with Google Antigravity (Gemini) and reviewed by Tim.
-
 Do **only** these 5 short steps by hand to get Ubuntu installed, get reliable internet access, and hand the rest of the setup to your AI coding agent.
 
 *(Doing everything manually instead? Finish Steps 1–3 here, then switch to [MANUAL_GUIDE.md](MANUAL_GUIDE.md).)*
