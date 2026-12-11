@@ -26,7 +26,7 @@ Do **only** these 5 short steps by hand to get Ubuntu installed, get reliable in
 
 ## Step 3: Get Reliable Wi-Fi Online
 
-Because `MacBook10,1`'s `BCM4350` (`14e4:43a3`) hits Intel VT-d `DMAR` faults on WPA2 networks until our per-device IOMMU hook is installed:
+Because `MacBook10,1`'s `BCM4350` (`14e4:43a3`) hits Intel VT-d `DMAR` faults on WPA2 networks on Ubuntu kernels carrying `f0ba5fd51ff2` without upstream fix `7ed5dce55fa8` yet (Ubuntu `7.0.0-45.45` through `7.0.0-48.48`) — *skip this step if your newer Ubuntu kernel already connects cleanly to 5 GHz WPA2 with zero `DMAR` faults*:
 
 - **Option A (Recommended — USB tether):** Keep your phone tethered over USB, open Terminal, and install `git` plus [`brcmfmac-iommu-fix`](https://github.com/tnorman42/brcmfmac-iommu-fix):
   ```bash

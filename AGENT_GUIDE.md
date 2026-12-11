@@ -19,7 +19,9 @@ Use `~/src` for component repos unless the user prefers another directory.
 
 ## Phase 1: Wi-Fi Reliability (`BCM4350` Per-Device IOMMU Fix)
 
-**Goal:** Keep Intel VT-d (`DMA-FQ`) active across the system while putting only the isolated Broadcom `BCM4350` (`14e4:43a3`) IOMMU group into `identity` mode before `brcmfmac` binds.
+**Goal:** Work around the `brcmfmac` `DMA_FROM_DEVICE` regression (`f0ba5fd51ff2`, backported into Ubuntu `7.0.0-45.45` via `LP: #2173979` and still present in `7.0.0-48.48`) by keeping Intel VT-d (`DMA-FQ`) active across the system while putting only the isolated Broadcom `BCM4350` (`14e4:43a3`) IOMMU group into `identity` mode before `brcmfmac` binds.
+
+*(Upstream Linux already fixed this regression in [`7ed5dce55fa8`](https://git.kernel.org/linus/7ed5dce55fa8393972b1bf2bf5af1c818c5e7dc2). If the machine is already running a newer Ubuntu kernel that includes `7ed5dce55fa8` and connects cleanly to 5 GHz WPA2 under `DMA-FQ` with zero `DMAR` faults, skip Phase 1 — or run `sudo ./uninstall.sh` and reboot if previously installed.)*
 
 1. Confirm PCI ID via `lspci -nn | grep -i broadcom` (expect `14e4:43a3`).
 2. If not already installed during bootstrap, clone and install [`tnorman42/brcmfmac-iommu-fix`](https://github.com/tnorman42/brcmfmac-iommu-fix):

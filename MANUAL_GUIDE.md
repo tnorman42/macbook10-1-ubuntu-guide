@@ -10,6 +10,8 @@ All code lives in the linked standalone/upstream repositories; every section bel
 
 ## 1. Verify Wi-Fi IOMMU Fix (`brcmfmac-iommu-fix`)
 
+*(Needed on Ubuntu kernels carrying `f0ba5fd51ff2` without upstream fix [`7ed5dce55fa8`](https://git.kernel.org/linus/7ed5dce55fa8393972b1bf2bf5af1c818c5e7dc2) yet, such as `7.0.0-45.45` through `7.0.0-48.48`. Once Ubuntu backports `7ed5dce55fa8`, you can skip this step or run `sudo ./uninstall.sh` and reboot.)*
+
 If you didn't run this during bootstrap:
 
 ```bash

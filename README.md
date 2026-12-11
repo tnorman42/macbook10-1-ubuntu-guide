@@ -22,7 +22,7 @@ This repository intentionally contains **only documentation and instructions —
 | :--- | :--- | :--- | :--- |
 | **Display / Intel HD 615 GPU** | Works (OpenGL 4.6, Vulkan 1.4) | + VA-API hardware video decode (`iHD`) | Ubuntu `intel-media-va-driver` |
 | **Keyboard & Force Touch Trackpad** | Works (`applespi` in mainline Linux) | + measured butterfly debounce & optional remaps | [`evdev-key-bounce-tester`](https://github.com/tnorman42/evdev-key-bounce-tester), [`rvaiya/keyd`](https://github.com/rvaiya/keyd) |
-| **Wi-Fi (`BCM4350`, `14e4:43a3`)** | Crashes on WPA2/5 GHz (Intel VT-d `DMAR` fault) | Stable 5 GHz WPA2 (~400 MBit/s), VT-d kept on everywhere else | [`brcmfmac-iommu-fix`](https://github.com/tnorman42/brcmfmac-iommu-fix) |
+| **Wi-Fi (`BCM4350`, `14e4:43a3`)** | Crashes on WPA2/5 GHz on Ubuntu `7.0.0-45`–`48` (Intel VT-d `DMAR` fault) | Stable 5 GHz WPA2 (~400 MBit/s), VT-d kept on everywhere else | [`brcmfmac-iommu-fix`](https://github.com/tnorman42/brcmfmac-iommu-fix) |
 | **Speakers, Headphones & Mic (`CS4208`)** | Silent (no upstream driver) | 4-ch TDM speakers, 48 kHz/24-bit headphones, live plug/unplug, mic, S3/S4 wake | [`leifliddy/macbook12-audio-driver`](https://github.com/leifliddy/macbook12-audio-driver) |
 | **80% Battery Charge Limit (`BCLM`)** | Always charges to 100% | Native GNOME 50 *Preserve Battery Health (80%)* toggle | [`applesmc-next`](https://github.com/netlinux-ai/applesmc-next) *(see fork notes below)* |
 | **S3 Deep Sleep & SafeSleep** | High drain / NVMe & Wi-Fi resume hangs / lid-closed RTC never wakes | ~0.85%/hr S3 → 2h encrypted `suspend-then-hibernate` (0% drain) | [`macbook-sleep-fix`](https://github.com/tnorman42/macbook-sleep-fix) |
@@ -42,6 +42,7 @@ Where fixes have open upstream pull requests, this guide points to `tnorman42`'s
 
 | Component | Canonical Upstream | Current Status |
 | :--- | :--- | :--- |
+| **Wi-Fi (`brcmfmac` IOMMU)** | Upstream Linux (`brcmfmac`) | Regression `f0ba5fd51ff2` (backported into Ubuntu `7.0.0-45.45` via `LP: #2173979`, still in `7.0.0-48.48`) is already fixed upstream in [`7ed5dce55fa8`](https://git.kernel.org/linus/7ed5dce55fa8393972b1bf2bf5af1c818c5e7dc2). Use [`brcmfmac-iommu-fix`](https://github.com/tnorman42/brcmfmac-iommu-fix) until Ubuntu backports `7ed5dce55fa8`, then uninstall cleanly. |
 | **CS4208 Audio** | [`leifliddy/macbook12-audio-driver`](https://github.com/leifliddy/macbook12-audio-driver) | **Use canonical upstream `master`** — PR #80 (`dkms.sh`), PR #81 (S3 EFI restore), and PR #85 (live jack switching) are all merged upstream, and `install.cirrus.driver.sh -i` auto-installs the 4-channel WirePlumber config. *(Optional no-pause WirePlumber tweak is documented in the guides.)* |
 | **Battery Charge Limit** | [`netlinux-ai/applesmc-next`](https://github.com/netlinux-ai/applesmc-next) | Mutex + UPower uevent fix (`fix/smc-read-mutex-and-uevent`) is open on [`tnorman42/applesmc-next`](https://github.com/tnorman42/applesmc-next). |
 
