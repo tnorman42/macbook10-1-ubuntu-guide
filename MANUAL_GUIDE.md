@@ -50,22 +50,14 @@ Confirm the output lists `Intel iHD driver` with `H264`, `HEVC`, and `VP9` decod
 
 ## 3. Install Speakers, Headphones & Mic Driver (`CS4208`)
 
-> **Fork note:** PR #80 and PR #81 are merged in [`leifliddy/macbook12-audio-driver`](https://github.com/leifliddy/macbook12-audio-driver). While the live jack-switching PR (`fix/cs4208-live-jack-switch`) is pending merge, clone `tnorman42`'s fork branch below; once merged, use `leifliddy/macbook12-audio-driver` `master`.
+Install the canonical [`leifliddy/macbook12-audio-driver`](https://github.com/leifliddy/macbook12-audio-driver) DKMS driver (`install.cirrus.driver.sh -i` also auto-installs the WirePlumber 4-channel speaker & software-volume rule to `/etc/wireplumber/wireplumber.conf.d/51-macbook-cs4208-softvol.conf`):
 
 ```bash
 sudo apt install -y dkms linux-headers-$(uname -r) linux-source
 cd ~/src
-git clone -b fix/cs4208-live-jack-switch https://github.com/tnorman42/macbook12-audio-driver.git
+git clone https://github.com/leifliddy/macbook12-audio-driver.git
 cd macbook12-audio-driver
 sudo ./install.cirrus.driver.sh -i
-```
-
-Install the WirePlumber 0.5+ rule (4-channel internal speaker TDM upmix + software volume):
-
-```bash
-sudo install -Dm644 \
-  contrib/wireplumber/wireplumber.conf.d/51-macbook-cs4208-softvol.conf \
-  /etc/wireplumber/wireplumber.conf.d/51-macbook-cs4208-softvol.conf
 ```
 
 *(Optional — prevent browsers/YouTube from pausing when plugging or unplugging headphones:)* Add the following block to the top of `/etc/wireplumber/wireplumber.conf.d/51-macbook-cs4208-softvol.conf` (note that this is a global WirePlumber setting and also disables auto-pause when Bluetooth/USB headphones disconnect):

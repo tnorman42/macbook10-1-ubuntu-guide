@@ -54,16 +54,15 @@ Use `~/src` for component repos unless the user prefers another directory.
 
 ## Phase 3: Internal Speakers, Headphones & Mic (`CS4208`)
 
-**Goal:** Install the `CS4208` DKMS HDA codec driver with S3 EFI restore, 4-channel TDM speaker upmix, 48 kHz/24-bit headphones, and clean live jack switching without pausing media players.
+**Goal:** Install the canonical `CS4208` DKMS HDA codec driver with S3 EFI restore, 4-channel TDM speaker upmix (`FL RR RL FR`), 48 kHz/24-bit headphones, and clean live jack switching.
 
-1. **Check upstream PR status first:**
-   - Canonical repo: [`leifliddy/macbook12-audio-driver`](https://github.com/leifliddy/macbook12-audio-driver) (PR #80 `dkms.sh` and PR #81 S3 EFI restore are already merged).
-   - Check whether `fix/cs4208-live-jack-switch` (live headphone↔speaker switching, active-only jackpoll, mutex locking, clean teardown) has merged into `leifliddy/macbook12-audio-driver` `master`.
-   - If **not yet merged**, clone [`tnorman42/macbook12-audio-driver`](https://github.com/tnorman42/macbook12-audio-driver) and check out `fix/cs4208-live-jack-switch`; once merged, clone `leifliddy/macbook12-audio-driver` `master`.
-2. Ensure build/DKMS prerequisites are installed (`dkms`, `linux-headers-$(uname -r)`, and `linux-source`, as required by the repo's `install.cirrus.driver.sh` / `dkms.sh`) and run `sudo ./install.cirrus.driver.sh -i`.
-3. Install the repo's WirePlumber 0.5+ rule `contrib/wireplumber/wireplumber.conf.d/51-macbook-cs4208-softvol.conf` to `/etc/wireplumber/wireplumber.conf.d/51-macbook-cs4208-softvol.conf`:
-   - Confirm it sets `api.alsa.soft-mixer = true`, `device.profile = "output:analog-surround-40+input:analog-stereo"`, and `channelmix.upmix = true` (`simple`) so all 4 internal speaker amp channels are driven with working software volume.
-   - Ask the user if they want playback to continue seamlessly when plugging/unplugging headphones (recommended): if so, include `wireplumber.settings = { linking.pause-playback = false }` (from `tnorman42/macbook12-audio-driver` branch `fix/wireplumber-no-pause-on-jack-switch` if not yet upstream). Note transparently that `linking.pause-playback` is a global WirePlumber setting and also disables auto-pause when Bluetooth/USB headphones disconnect.
+1. Ensure build/DKMS prerequisites are installed (`dkms`, `linux-headers-$(uname -r)`, and `linux-source`).
+2. Clone canonical [`leifliddy/macbook12-audio-driver`](https://github.com/leifliddy/macbook12-audio-driver) (`master`) and install via DKMS (which also auto-installs `/etc/wireplumber/wireplumber.conf.d/51-macbook-cs4208-softvol.conf`):
+   ```bash
+   git clone https://github.com/leifliddy/macbook12-audio-driver.git ~/src/macbook12-audio-driver
+   cd ~/src/macbook12-audio-driver && sudo ./install.cirrus.driver.sh -i
+   ```
+3. Ask the user if they want browser/media playback to continue seamlessly when plugging/unplugging headphones (by default, WirePlumber 0.5's `mpris-pause` hook pauses players when switching between `analog-surround-40` and `analog-stereo`). If desired, add `wireplumber.settings = { linking.pause-playback = false }` to `/etc/wireplumber/wireplumber.conf.d/51-macbook-cs4208-softvol.conf` (noting transparently that `linking.pause-playback` is a global WirePlumber setting and also disables auto-pause on Bluetooth/USB headphone disconnect).
 4. **Reboot** into the newly built DKMS driver, then unmute and pin ALSA Master to 100% (`amixer -c 0 sset Master 100% unmute && sudo alsactl store`).
 5. **Verify (after reboot):**
    - `dkms status macbook12-audio-driver` shows `installed` for the running kernel and `modinfo -n snd-hda-codec-cs420x` resolves under `/lib/modules/$(uname -r)/updates/dkms/`.

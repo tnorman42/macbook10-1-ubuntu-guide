@@ -23,7 +23,7 @@ This repository intentionally contains **only documentation and instructions —
 | **Display / Intel HD 615 GPU** | Works (OpenGL 4.6, Vulkan 1.4) | + VA-API hardware video decode (`iHD`) | Ubuntu `intel-media-va-driver` |
 | **Keyboard & Force Touch Trackpad** | Works (`applespi` in mainline Linux) | + measured butterfly debounce & optional remaps | [`evdev-key-bounce-tester`](https://github.com/tnorman42/evdev-key-bounce-tester), [`rvaiya/keyd`](https://github.com/rvaiya/keyd) |
 | **Wi-Fi (`BCM4350`, `14e4:43a3`)** | Crashes on WPA2/5 GHz (Intel VT-d `DMAR` fault) | Stable 5 GHz WPA2 (~400 MBit/s), VT-d kept on everywhere else | [`brcmfmac-iommu-fix`](https://github.com/tnorman42/brcmfmac-iommu-fix) |
-| **Speakers, Headphones & Mic (`CS4208`)** | Silent (no upstream driver) | 4-ch TDM speakers, 48 kHz/24-bit headphones, live plug/unplug, mic, S3/S4 wake | [`macbook12-audio-driver`](https://github.com/leifliddy/macbook12-audio-driver) *(see fork notes below)* |
+| **Speakers, Headphones & Mic (`CS4208`)** | Silent (no upstream driver) | 4-ch TDM speakers, 48 kHz/24-bit headphones, live plug/unplug, mic, S3/S4 wake | [`leifliddy/macbook12-audio-driver`](https://github.com/leifliddy/macbook12-audio-driver) |
 | **80% Battery Charge Limit (`BCLM`)** | Always charges to 100% | Native GNOME 50 *Preserve Battery Health (80%)* toggle | [`applesmc-next`](https://github.com/netlinux-ai/applesmc-next) *(see fork notes below)* |
 | **S3 Deep Sleep & SafeSleep** | High drain / NVMe & Wi-Fi resume hangs / lid-closed RTC never wakes | ~0.85%/hr S3 → 2h encrypted `suspend-then-hibernate` (0% drain) | [`macbook-sleep-fix`](https://github.com/tnorman42/macbook-sleep-fix) |
 | **FaceTime HD Webcam (`14e4:1570`)** | No driver | Off-by-default privacy & battery toggle (GNOME top bar + CLI) | [`patjak/facetimehd`](https://github.com/patjak/facetimehd), [`facetimehd-toggle`](https://github.com/tnorman42/facetimehd-toggle) |
@@ -42,7 +42,7 @@ Where fixes have open upstream pull requests, this guide points to `tnorman42`'s
 
 | Component | Canonical Upstream | Current Status |
 | :--- | :--- | :--- |
-| **CS4208 Audio** | [`leifliddy/macbook12-audio-driver`](https://github.com/leifliddy/macbook12-audio-driver) | PR #80 (`dkms.sh`) & PR #81 (S3 EFI restore) **merged**. Live jack switch (`fix/cs4208-live-jack-switch`) and optional WirePlumber no-pause (`fix/wireplumber-no-pause-on-jack-switch`) are open on [`tnorman42/macbook12-audio-driver`](https://github.com/tnorman42/macbook12-audio-driver). |
+| **CS4208 Audio** | [`leifliddy/macbook12-audio-driver`](https://github.com/leifliddy/macbook12-audio-driver) | **Use canonical upstream `master`** — PR #80 (`dkms.sh`), PR #81 (S3 EFI restore), and PR #85 (live jack switching) are all merged upstream, and `install.cirrus.driver.sh -i` auto-installs the 4-channel WirePlumber config. *(Optional no-pause WirePlumber tweak is documented in the guides.)* |
 | **Battery Charge Limit** | [`netlinux-ai/applesmc-next`](https://github.com/netlinux-ai/applesmc-next) | Mutex + UPower uevent fix (`fix/smc-read-mutex-and-uevent`) is open on [`tnorman42/applesmc-next`](https://github.com/tnorman42/applesmc-next). |
 
 ## Standalone Component Repos
